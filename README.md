@@ -55,8 +55,6 @@ Rscript R/install_packages.R
 │   └── 3_fmri/                # fMRI study analysis
 ├── input/                      # Raw data files (not included in repo)
 ├── cleaned/                    # Processed data files
-├── output/                     # Generated results (tables, figures)
-├── output_original/            # Backup of original outputs
 ├── docs/                       # LaTeX documentation and papers
 ├── run/                        # Shell scripts for running analyses
 └── renv/                       # R environment configuration

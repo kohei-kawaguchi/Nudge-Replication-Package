@@ -1,0 +1,95 @@
+# R Coding Rules and Conventions for AI
+
+## General Style Guidelines
+- Use snake_case for variable and function names (e.g., `calculate_mean`, `user_response`)
+- Use PascalCase for class names (e.g., `DataProcessor`, `ResponseAnalyzer`)
+- Maximum line length: 80 characters
+- Use <- for assignment instead of = (e.g., `x <- 5` not `x = 5`)
+- Use spaces around operators (e.g., `x <- y + z` not `x<-y+z`)
+- Put a space after `,`, `)`, `}` and so on. Put spaces before and after `=`
+- Avoid using upper case letters in names
+    - We do not want to remember whether it was upper or lower case when typing
+- Do not use `.` in file, object, and variable names. Use `_` instead
+    - `_` works in C/C++ but `.` does not
+    - Write robust object names for translation into C/C++
+- Don't use plural in file names, section names, or function names
+    - Plural may mean multiple elements, vectors, matrices, etc.
+    - Even if initially clear, it gradually loses meaning, adding cognitive cost
+
+## File and Section Naming
+- Use verbs in file names, section names, and function names
+    - Example: `8_entry_model` to `8_estimate_entry_model`
+    - Example: `# travel frequency to adjacent mesh` to `# make travel frequency to adjacent mesh`
+- File names of the same category should have the same format
+    - Example: `figure_long.png` and `figure_short.png` (not `figure.png` and `figure_short.png`)
+    - If adding a new variant, rename existing files to maintain consistency
+- Use Ctrl+Shift+R to make a section in RStudio
+    - This automatically generates a table of contents in RStudio
+    - For subsections, add one `#` and remove one `-`
+
+## Code Structure and Organization
+- Each file should follow this structure:
+    1. Set environment
+    2. Load data
+    3. Set constants
+    4. Transform data
+    5. Analyze data
+    6. Export results
+- Never read data in the middle of the code
+    - All data dependencies should be upfront
+- Break lines when there are multiple arguments in a function
+- Use proper indentation throughout the code
+- Use line breaks consistently for better readability:
+    - Break line after function name before assignment operator
+    - Break line after each argument in function definitions
+    - Break line after each pipe operator (%>%)
+    - Break line after opening parentheses in function calls with multiple arguments
+    - Break line before closing parentheses in function calls with multiple arguments
+    - Example:
+      ```r
+      calculate_statistics <- 
+        function(
+          data,
+          group_by_var,
+          stat_type = "mean"
+        ) {
+          data %>%
+            group_by({{ group_by_var }}) %>%
+            summarize(
+              result = mean(value),
+              count = n()
+            )
+        }
+      ```
+- Keep data cleaning code separate and efficient
+    - If finding mistakes in cleaned data, go back to cleaning step
+    - Never fix data issues in transformation step
+    - Code should be organized to allow easy re-running of cleaning steps
+
+## Data Management and Operations
+- Use readr or data.table for reading data files
+- Always specify column types when reading data
+- Use explicit paths with here::here() for file operations
+- Handle missing values explicitly using NA
+- Save and read files using `saveRDS` and `readRDS` with `.rds` extension
+    - Do not use `save` and `load` as object names become unknown
+- When joining data frames:
+    - Only use `dplyr::left_join`
+    - Never use `dplyr::full_join` or `dplyr::inner_join`
+    - If dropping rows with NA, do explicitly with `dplyr::left_join` followed by `dplyr::filter`
+    - Never change the list of observations through join operations
+- Do not access dataframe columns by index
+    - Always use column names
+    - Index access is only allowed for list elements where order doesn't matter
+
+## Function and Package Usage
+- Call functions from libraries using `package::function` format
+    - Example: `dplyr::mutate`
+    - Exceptions: `magrittr` for `%>%` and `foreach` for `%do%` and `%dopar%`
+    - In reporting files, can load `ggplot2`, `modelsummary`, etc.
+- Use pipe `%>%` only for sequences of operations comprising a single meaningful task
+    - Separate different tasks (e.g., dropping NA rows and creating new variables)
+- For multiple results:
+    - Standardize result format and store in a list
+    - Use `purrr::map` to apply functions to list elements
+    - Example: Prepare list of formulas for multiple regressions

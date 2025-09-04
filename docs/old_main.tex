@@ -1,0 +1,207 @@
+% AER-Article.tex for AEA last revised 22 June 2011
+\documentclass[AER]{AEA}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{natbib}
+
+% The mathtime package uses a Times font instead of Computer Modern.
+% Uncomment the line below if you wish to use the mathtime package:
+%\usepackage[cmbold]{mathtime}
+% Note that miktex, by default, configures the mathtime package to use commercial fonts
+% which you may not have. If you would like to use mathtime but you are seeing error
+% messages about missing fonts (mtex.pfb, mtsy.pfb, or rmtmi.pfb) then please see
+% the technical support document at http://www.aeaweb.org/templates/technical_support.pdf
+% for instructions on fixing this problem.
+
+% Note: you may use either harvard or natbib (but not both) to provide a wider
+% variety of citation commands than latex supports natively. See below.
+
+% Uncomment the next line to use the natbib package with bibtex 
+%\usepackage{natbib}
+
+% Uncomment the next line to use the harvard package with bibtex
+%\usepackage[abbr]{harvard}
+
+% This command determines the leading (vertical space between lines) in draft mode
+% with 1.5 corresponding to "double" spacing.
+\draftSpacing{1.5}
+
+\begin{document}
+
+\title{Why Does Default Nudge Work?:\\Ease, Endowment, and Endorsement}
+\shortTitle{Why do nudges work?}
+\author{JUNICHI CHIKAZOE, KOHEI KAWAGUCHI, KANJI SUZUKI, KOSUKE UETAKE, YASUTORA WATANABE, AND KATSUNORI YAMADA\thanks{Surname1: affiliation1, address1, email1. 
+Surname2: affiliation2, address2, email2. Suzuki: University of Zurich, Rämistrasse 71 CH-8006 Zürich, kanji.suzuki.0321@gmail.com. Uetake: Yale School of Management, 165 Whitney Avenue New Haven CT, USA, kosuke.uetake@yale.edu.  Acknowledgements}}
+\date{\today}
+\pubMonth{Month}
+\pubYear{Year}
+\pubVolume{Vol}
+\pubIssue{Issue}
+\JEL{}
+\Keywords{}
+
+\begin{abstract}
+%100 words
+To effectively implement default nudges, this paper conducts an online randomized experiment to investigate why default nudges work. It hypothesizes that default nudges succeed when they help individuals to: i) skip information and decide quickly (ease), ii) choose the default to maintain the current situation (endowment), or iii) perceive the default as an authority's recommendation (endorsement). Subjects are randomly assigned to binary questions with no default, a default option, or defaults with information enhancing each channel. Results show the default nudge is effective, particularly with endowment enhancement. fMRI data validate the channel labeling.
+
+Default nudge consistently proves effective in shaping decisions. This study investigates why through an online randomized experiment testing three hypothesized pathways: ease (reducing cognitive load), endowment (favoring the status quo), and endorsement (perceiving an authority’s recommendation). Participants answered binary questions under control, standard default, and enhanced default conditions targeting each channel. Results reaffirm the potency of default nudges, with the endowment mechanism emerging as the principal driver. fMRI data corroborate distinct neural correlates for these pathways. These findings emphasize the need to tailor defaults to specific behavioral channels, aiding policymakers in designing more impactful nudges.
+\end{abstract}
+
+
+\maketitle
+\clearpage
+\section{Introduction}
+There is an increasing interest for both policymakers and practitioners in ``nudges'' that would induce people to behave in a specific way (see, e.g., \cite{chettyBehavioralEconomicsPublic2015}). Although the effects of most nudges are often unstable \citep{sunsteinNudgesThatFail2016}, it is well-known that the default nudge robustly works under many contexts \citep{dellavignaBottlenecksEvidenceAdoption2022}. Understanding reasons why default nudges are effective is important for policymakers and practitioners to assess and enhance the effectiveness of default nudges in a specific context. The knowledge of the default nudge's mechanism is also essential for avoiding unintended consequences such as the boomerang effect \citep{fanBoomerangEffectZero2022} and the backfire effect \cite{chabe-ferretCanWeNudge2019}.
+
+\cite{dinnerPartitioningDefaultEffects2011} reviewed the literature and hypothesized that there are three major potential channels through which default nudges operate: ease, endowment, and endorsement channels. The ease channel means that the default option nudges individuals to skip information and make decisions quickly. The endowment channel means that the default option is considered to maintain the endowed situation. The endorsement channel means that the default option is perceived as recommended by someone with authority or knowledge. These channels are often referred to interpret outcomes from default nudges \citep{samuelsonStatusQuoBias1988, johnsonFramingProbabilityDistortions1993, thalerPsychologySavingsPolicies1994, choiDefinedContributionPensions2002, johnsonDefaultsLives2003, benartziHeuristicsBiasesRetirement2007, pichertGreenDefaultsInformation2008, moshinskyLossAversionStatus2010, wisdomPromotingHealthyChoices2010, brownTestingEffectDefaults2013, tannenbaumMisplacedPoliticsBehavioural2017, brunsCanNudgesBe2018, bangRolePerceivedEffectiveness2020}.
+
+Among these channels, based on a laboratory experiment, \cite{dinnerPartitioningDefaultEffects2011} concluded that the endowment effect plays a major role. \cite{jachimowiczWhenWhyDefaults2019} conducted a systematic literature review and meta-analysis of 58 default nudge studies and found supportive evidence for the endorsement and endowment channels. However, the existing pieces of evidence are still mixed and the experimental designs are not tailored to give an affirmative answer.
+
+In this paper, we investigate which of the three suggested mechanisms is most significant, while confirming the overall effectiveness of default nudges. To achieve this, we conduct a randomized online experiment presenting binary questions on five different social issues. The modalities of these social issues replicate the existing literature on default nudges, encompassing (i) charity \citep{goswamiWhenShouldAsk2016, damgaardHiddenCostsNudging2018}, (ii) environment \citep{pichertGreenDefaultsInformation2008, brownTestingEffectDefaults2013, brunsCanNudgesBe2018}, (iii) health \citep{wisdomPromotingHealthyChoices2010, vecchioIncreasingHealthyFood2019}, (iv) organ donation \citep{johnsonDefaultsLives2003, arshadComparisonOrganDonation2019}, and (v) saving decisions \citep{thalerPsychologySavingsPolicies1994, choiDefinedContributionPensions2002, thalerMoreTomorrowUsing2004}. In responding to these binary questions, subjects are randomly assigned to five groups: a control group without a default nudge, a group with the baseline default nudge, and three groups with default nudges designed to test the effects of ease, endowment, and endorsement, respectively.
+
+We address our questions by comparing the likelihood of our subjects choosing the default options and argue that default nudges work mainly through the endowment effect. One particular merit of our study lies in its adherence to rigor in the experimental design and analysis. Specifically, we preregister the hypothesis, experimental design, and analysis plan, and apply the multiple testing correction controlling for the family-wise error rate. Moreover, we performed a novel functional Magnetic Resonance Imaging (fMRI) method \citep{chikazoePopulationCodingAffect2014} to validate the labeling of each treatment arm. Such a validation of intervention effects using neurophysiological data is unprecedented in economics.
+
+The closest study to ours is \cite{dinnerPartitioningDefaultEffects2011}, which took an important first step in examining the reasons why default nudges work. Their experimental design, however, did not offer randomized variations to directly answer whether the default nudge worked and which factors mattered the most. More concretely, their experimental design was limited because (i) the main effect of assigning the default option to the preferred option was not investigated, (ii) there were no randomization over the investigations of the effects of ease, endowment, and endorsement, and (iii) they measured perceived levels of treatments with subjective answers for testing the effectiveness of default nudges through the effects of ease, endowment, and endorsement, causing potential measurement error problems.\footnote{To be fair, \cite{dinnerPartitioningDefaultEffects2011}'s study includes several other experimental designs overcoming part of these problems. For example, they tried the elapsed time of decisions to measure the effect of ease. They also randomized the question orders to focus on specific treatment effects.} All of these shortcomings are overcome in this study.
+
+The rest of the paper is organized as follows.
+
+%\cite{dinnerPartitioningDefaultEffects2011} took the case on environmental protection and tested if default nudge works for consumers to replace incandescent light bulbs with energy-saving fluorescent light (CFL) bulbs. 
+
+%Then, the subjects were asked to i) list all aspects of the decisions for/against CFL and incandescent light bulbs, ii) choose between the two options, and iii) express the degree of endorsement and ease they perceived. From the data, they found that i) the choice probability of CFL bulbs was higher when they were the default option than when incandescent light bulbs were the default option, ii) the likelihood of choosing the default option was not associated with the stated ease and endorsement levels, iii) the degree of endowment, measured by the order and positive content of the aspects related to CFL, increases when CFL bulbs are the default option and iv) the likelihood of choosing CFL bulbs is associated with the measured endowment effects for CFL bulbs.
+
+%This design is limited because i) the treatment effect of assigning the default option to the CFL is not compared to the case where none of the options is the default, and more importantly, ii) the variations in the degree of perceived ease, endowment, and endorsement are not randomized, and iii) the degree of perceived ease, endowment, and endorsement is measured based on the stated answers.\footnote{To be fair, \cite{dinnerPartitioningDefaultEffects2011}'s study includes several other experimental designs overcoming part of these problems. The second experiment directly measures ease by decision time. The third experiment changes the order of asking aspects; one group is asked to first list all positive aspects of CFL bulbs while the other group is asked to first list all positive aspects of incandescent bulbs, thereby enhancing the endowment of each option.} Our experimental design, whose meanings are validated by dynamic cognitive estimation using fMRI data, overcomes these limitations.
+
+
+
+\section{Experimental Design and Analysis Plan}
+
+To determine the following experimental design and analysis plan, we conducted a pilot experiment.\footnote{The pilot experiment took place from January 26 to 29, 2024. The number of subjects is 201.} After seeing the results from the pilot experiment, we pre-registered our hypotheses, experimental design, and analysis plan at the American Economic Association (AEA) Randomized Controlled Trial (RCT) registry (AEARCTR-0012458).\footnote{AEA RCT Registry: \url{https://doi.org/10.1257/rct.12458-1.0}.} The experiment was approved by the Review Board Ethics Committees of National Institute for Physiological Sciences (ID: EC01-069).\footnote{Watanabe acknowledges the financial support from JSPS (21H05062).}
+
+
+%To obtain an approximately representative sample of the Japanese population in terms of gender and age, we hire MyVoice Inc.\ to conduct the experiment. We secure the anonymity of responses and guarantee the freedom to quit the survey at any stage. We informed that the survey consisted of a total of 15 questions, of which 10 were multiple-choice questions with two options, and 5 were related to personal attributes, and that the expected time to complete is approximately 10 minutes.
+
+%Subjects in our online survey experiment (main study) respond to 10 binary choice questions. 
+
+The binary questions cover a total of five modalities, with two variations for each, and participants answered a total of 10 questions. We selected the following modalities of decision makings that have been frequently addressed in previous research on default nudges; charity, environment-friednly actions, health-promoting actions, organ donations, and savings. In our binary questions, we asked for opinions on whether or not to engage in these actions. 
+
+The specific contents of the questions is provided in the appendix. It was made clear to our participants that, except for the saving question, these choices were only hypothetical. Conversely, the saving question was designed as a incentivized one. Specifically, participants were asked whether they agreed to receive an additional reward of 50JPY by delaying the payment timing by two weeks.
+
+%The questions are asked in five different modalities that are used in the extant default nudge studies. Each modality has two types of topics as follows:
+%\begin{enumerate}
+%    \item \textbf{Charity}: Donation to Doctors without Borders and to the United Nations High Commissioner for Refugees;
+%    \item \textbf{Environment}: The use of paper straws and own bottles;
+%    \item \textbf{Health}: Refraining from soda and chips;
+%    \item \textbf{Organ donation}: Bone marrow and kidney donor registry;
+%    \item \textbf{Saving}: Accumulative investment and decision-making about getting more rewards while extending the payment for participation in the experiment.
+%\end{enumerate}
+
+There were five types of answer formats for the binary questions, and each question was randomly assigned one of the following formats:
+\begin{enumerate}
+    \item \textbf{Control condition}: There were no default choices and two unchecked selection boxes were displayed
+    \item \textbf{Baseline condition}: Two selection boxes with the default option checked were displayed
+    \item \textbf{Ease condition}: Building on the Baseline condition, we added the ease effect, where the questions include redundant information, nudging the subjects to skip the information and quickly choose the default option.
+    \item \textbf{Endowment condition}: Building on the Baseline condition, we added the endowment effect, where questions nudge the subjects to choose the default option to maintain the endowed situation. 
+    \item \textbf{Endorsement condition}: Building on the Baseline condition, we added the endorsement effect, where questions nudge the subjects to feel that the default option is recommended by someone with authority or knowledge.
+\end{enumerate}
+We prepared these five conditions to identify which mechanism of default nudges highlighted in previous research is more important. In these questions, the default option is fixed to the options we consider better, and there is no randomization in this choice.
+
+We test the following four families of null hypotheses using the above random assignment:
+\begin{enumerate}
+    \item The frequency of choosing an option without a default nudge is no less than the frequency of choosing the option with a simple default nudge for the option.
+    \item The frequency of choosing an option without a simple nudge for the option is no less than the frequency of choosing the option with the ease-enhanced default nudge for the option.
+    \item The frequency of choosing an option without a simple nudge for the option is no less than the frequency of choosing the option with the endowment-enhanced default nudge for the option.
+    \item The frequency of choosing an option without a simple nudge for the option is no less than the frequency of choosing the option with the endorsement-enhanced default nudge for the option.
+\end{enumerate}
+
+Let $y_{mti}$ be the binary variable indicating the assertive answer to the question, for which the default nudge is applied, of modality $m$ and treatment $t$ for respondent $i$. We compare the sample averages of $y_{mti}$ for each pair of treatment groups to test the four families of the null hypothesis. Specifically, we implement the tests by estimating the following linear probability model for each question:
+\begin{equation}
+y_{mti} = \alpha_m + \sum_{t=1}^4 \beta_{mt} T_t + \epsilon_{mti}
+\end{equation}
+where $\alpha_m$ is the intercept for modality $m$, $\beta_{mt}$ is the treatment effect for modality $m$ and treatment $t$, and $\epsilon_{mti}$ is the error term for modality $m$, treatment $t$, and respondent $i$.
+
+Each family of the hypothesis consists of 5 tests representing 5 modalities. Therefore, we adjust the p-values of the tests using the Bonferroni-Holm (BH) method. We control for the family-wise error rate at 5\%. 
+
+\section{Data}
+\subsection{Sampling}
+We hire MyVoice Inc. to conduct the experiment. The sampling frame is stratified based on gender and age groups. Then, the company sets the target sample size at 1,500, randomly samples subjects from each stratum, and finishes the survey when the sample proportion of each stratum becomes approximately the same as the proportion of each stratum in the most recent Population Census in 2020.\footnote{The selection bias due to the participation in the sampling frame and the participation in the survey remains.} The main experiment took place from February 21 to 26, 2024. The number of subjects in the main experiment is 1,654.\footnote{The AEA RCT registration date is April 23, 2024. Although the registration date is after the main experiment started, we have not analyzed the data for this study until after the hypotheses were registered.} 
+
+ 
+At the start of the survey, we inform that it is conducted as academic research by researchers from the University of Tokyo, Hong Kong University of Science and Technology, Yale University, University of Zurich, and Kindai University. We secure the anonymity of responses and guarantee the freedom to quit the survey at any stage. We informed that the survey consisted of a total of 15 questions, of which 10 were multiple-choice questions with two options, and 5 were related to personal attributes, and that the expected time to complete is approximately 10 minutes. The baseline participation fee for completing the survey is JPY 20. In one of the questions, the participant could choose to delay the receipt of the payment to increase the fee to JPY 50. In the end, 282 chose JPY 20 and 1,372 chose JPY 50.
+
+%\subsection{Survey Questionnaires}
+%The first part of the survey consists of 10 consecutive questions of binary questions. The second part of the survey asks five questions about basic information about subjects; gender, age, residential place, marital place, and type of job. The questionnaires are in Appendix XXX.
+
+\subsection{Summary Statistics}
+
+\begin{table}[tbp]
+\caption{Descriptive Statistics of the Experimental Data.} 
+\label{tab:descriptive_stats}
+\input{table/df_descriptive_stats.tex}
+\begin{tablenotes}
+Table notes environment without optional leadin.
+\end{tablenotes}
+\begin{tablenotes}[Source]
+Table notes environment with optional leadin (Source, in this case).
+\end{tablenotes}
+\end{table}
+
+The data is summarized in Table \ref{tab:descriptive_stats}. The table shows the number of respondents in each modality and treatment group. The table also shows the proportion of choosing the assertive answer, and demographics such as being female, being married, and the average age for each modality and treatment group. 
+
+The proportion of assertive answers is higher with default nudge than the control group across all modalities. The proportion of assertive answers is higher with ease-enhanced default nudge than baseline default nudge in charity and organ donation modalities. The proportion of assertive answers is higher with endowment-enhanced default nudges than baseline default nudges in charity, health, organ donation, and saving modalities. The proportion of assertive answers is higher with endorsement-enhanced default nudges than baseline default nudges in charity, health, and organ donation modalities. Thus, enhancement sometimes works, but not always.
+
+\section{Registered Analysis}
+
+% \begin{figure}[tbp]
+% \centering
+% \includegraphics[width=12cm]{image/modality_linear.png}
+% \caption{Treatment Effects of Five Modalities Under Linear Probability Model.}
+% \label{fig:modality_linear}
+% \end{figure}
+
+
+\begin{figure}[tbp]
+\includegraphics[width=12cm]{image/modality_linear.png}
+\caption{Treatment Effects of Five Modalities Under Linear Probability Model with Respect to the Control.}
+\label{fig:modality_linear}
+\begin{figurenotes}
+The dots represent the point estimates, while the bars indicate the range of plus and minus one standard error.
+\end{figurenotes}
+\end{figure}
+
+
+\begin{figure}[tbp]
+\includegraphics[width=12cm]{image/modality_linear_diff.png}
+\caption{Additional Treatment Effects of Five Modalities Under Linear Probability Model with Respect to the Baseline.}
+\label{fig:modality_linear_diff}
+\begin{figurenotes}
+The dots represent the point estimates, while the bars indicate the range of plus and minus one standard error.
+\end{figurenotes}
+\end{figure}
+
+\begin{table}[tbp]
+  \caption{HB Tests of Four Hypothetical Tests Under the Linear Probability Model} 
+  \label{tab:df_adjusted_bonferonni_holm_linear}
+  \input{table/df_adjusted_bonferonni_holm_linear}
+\end{table}
+
+Figure \ref{fig:modality_linear} shows the treatment effects of each version of default nudge against the control group for each modality. Figure \ref{fig:modality_linear_diff} shows the additional treatment effects of the ease-enhanced, endowment-enhanced, and endorsement-enhanced default nudges against the baseline default nudge for each modality. The vertical bars indicate the range of plus and minus one standard error.
+
+Table \ref{tab:df_adjusted_bonferonni_holm_linear} shows the results of the HB tests of the four families of the null hypothesis. The p-values are adjusted using the Bonferroni-Holm method. The table shows that the baseline default nudge effect is significant in the organ donation modality at 5\% level. Moreover, it shows that the endowment effect is significant in the charity modality at 5\% level. The other enhancements are not significant at 5\% level any modality.
+
+\section{Non-registered Anaysis}
+
+\section{Concluding Remarks}
+
+
+% Remove or comment out the next two lines if you are not using bibtex.
+\bibliographystyle{aea}
+\bibliography{reference_2024July08}
+
+% The appendix command is issued once, prior to all appendices, if any.
+\appendix
+
+\section{Appendix}
+
+\end{document}
+

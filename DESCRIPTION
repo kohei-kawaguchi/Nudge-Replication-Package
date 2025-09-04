@@ -1,0 +1,22 @@
+Package: NudgeAnalysis
+Title: Statistical Analysis Tools for Nudge Research
+Version: 0.1.0
+Authors@R: 
+    person("First", "Last", , "first.last@example.com", role = c("aut", "cre"))
+Description: This package provides statistical analysis functions for nudge research,
+    including treatment effect analysis, instrumental variables regression, and 
+    reduced form analysis for behavioral economics studies.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2
+Imports: 
+    AER,
+    dplyr,
+    lmtest,
+    sandwich,
+    stats,
+    tidyr
+Suggests: 
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3

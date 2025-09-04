@@ -1,0 +1,230 @@
+% AER-Article.tex for AEA last revised 22 June 2011
+\documentclass[AER]{AEA}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{natbib}
+\usepackage{booktabs}
+
+% The mathtime package uses a Times font instead of Computer Modern.
+% Uncomment the line below if you wish to use the mathtime package:
+%\usepackage[cmbold]{mathtime}
+% Note that miktex, by default, configures the mathtime package to use commercial fonts
+% which you may not have. If you would like to use mathtime but you are seeing error
+% messages about missing fonts (mtex.pfb, mtsy.pfb, or rmtmi.pfb) then please see
+% the technical support document at http://www.aeaweb.org/templates/technical_support.pdf
+% for instructions on fixing this problem.
+
+% Note: you may use either harvard or natbib (but not both) to provide a wider
+% variety of citation commands than latex supports natively. See below.
+
+% Uncomment the next line to use the natbib package with bibtex 
+%\usepackage{natbib}
+
+% Uncomment the next line to use the harvard package with bibtex
+%\usepackage[abbr]{harvard}
+
+% This command determines the leading (vertical space between lines) in draft mode
+% with 1.5 corresponding to "double" spacing.
+\draftSpacing{1.5}
+
+\begin{document}
+
+\title{[Subanalysis] Why Does Default Nudge Work?: Identifying Cognitive Channels using fMRI Experiment\footnote{This work was supported by JSPS KAKENHI Grant Numbers 21H05062 (Watanabe) and 21H05060 (Chikazoe).}}
+\shortTitle{Why do nudges work?}
+\author{JUNICHI CHIKAZOE, KOHEI KAWAGUCHI, KANJI SUZUKI, KOSUKE UETAKE, YASUTORA WATANABE, AND KATSUNORI YAMADA\thanks{Surname1: affiliation1, address1, email1. 
+Chikazoe: Hiroshima University, Kasumi 1-2-3, Minami-ku, Hiroshima-shi, Hiroshima, Japan, chikazoe@hiroshima-u.ac.jp. Kawaguchi: Hong Kong University of Science and Technology, Clear Water Bay, Kowloon, Hong Kong, kkawaguchi@ust.hk. Suzuki: University of Zurich, Rämistrasse 71 CH-8006 Zürich, kanji.suzuki.0321@gmail.com. Uetake: Yale School of Management, 165 Whitney Avenue New Haven CT, USA, kosuke.uetake@yale.edu.  Watanabe: University of Tokyo, Hongo 7-3-1, Bunkyo, Tokyo, Japan, yasutora@e.u-tokyo.ac.jp. Acknowledgements}}
+\date{\today}
+\pubMonth{Month}
+\pubYear{Year}
+\pubVolume{Vol}
+\pubIssue{Issue}
+\JEL{}
+\Keywords{}
+
+\begin{abstract}
+%100 words
+
+%These findings emphasize the need to tailor defaults to specific behavioral channels, aiding policymakers in designing more impactful nudges.
+\end{abstract}
+
+
+\maketitle
+\clearpage
+
+\section{Validation regression} \label{sec:validation}
+We validate the effect of treatments on the targeted congnitions.
+
+% \begin{table}[tbp]
+% \scriptsize
+% \caption{Descriptive Statistics of the Experimental Data.} 
+% \label{tab:descriptive_stats}
+% \begin{center}
+% }
+% \end{center}
+% \footnotesize
+% The tables show descriptive statistics for participants who completed each modality–condition pair in the online survey (top panel) and the fMRI experiment (bottom panel).
+% In the online experiment, each of the 1,500 participants was randomly assigned to complete 10 trials (5 modalities × 2 scenarios × 1 condition), ensuring that the number of responses per modality–condition pair was approximately balanced (i.e., about 600).
+% In the fMRI experiment, there are 60 participants for each modality-condition pair because each of the 30 participants completed 50 trials (5 modalities × 2 scenarios × 5 conditions), resulting in repeated measurements from the same participants across modality–condition pairs. We excluded 7 trials without a response and 10 trials affected by fMRI machine trouble, out of a total of 1,500 trials.
+% \end{table}
+
+
+
+\begin{table}[tbp]
+\scriptsize
+\caption{Descriptive Statistics of the Experimental Data.} 
+\label{tab:descriptive_stats}
+\begin{center}
+
+\begin{tabular}[t]{lrrrrrr}
+\toprule
+\multicolumn{7}{c}{Online Survey} \\
+\cmidrule(l{3pt}r{3pt}){1-7}
+Modality &  & Control & Baseline & Ease & Endowment & Endorsement\\
+\midrule
+Charity & Obs. & 592 & 585 & 622 & 581 & 620\\
+ & Yes & 0.213 & 0.236 & 0.264 & 0.312 & 0.281\\
+ & Female & 0.522 & 0.485 & 0.518 & 0.465 & 0.476\\
+ & Age & 45.375 & 45.699 & 45.426 & 45.790 & 45.666\\
+\addlinespace
+Environment & Obs. & 574 & 607 & 581 & 629 & 609\\
+ & Yes & 0.678 & 0.728 & 0.702 & 0.722 & 0.711\\
+ & Female & 0.509 & 0.496 & 0.454 & 0.523 & 0.483\\
+ & Age & 45.253 & 45.783 & 45.900 & 45.434 & 45.578\\
+\addlinespace
+Health & Obs. & 649 & 570 & 580 & 614 & 587\\
+ & Yes & 0.381 & 0.400 & 0.383 & 0.453 & 0.411\\
+ & Female & 0.516 & 0.518 & 0.509 & 0.456 & 0.468\\
+ & Age & 46.448 & 44.870 & 45.338 & 46.016 & 45.140\\
+\addlinespace
+Organ Donation & Obs. & 630 & 605 & 572 & 639 & 554\\
+ & Yes & 0.298 & 0.365 & 0.385 & 0.424 & 0.381\\
+ & Female & 0.495 & 0.521 & 0.474 & 0.499 & 0.475\\
+ & Age & 45.498 & 46.102 & 45.369 & 46.077 & 44.798\\
+\addlinespace
+Saving & Obs. & 632 & 578 & 590 & 569 & 631\\
+ & Yes & 0.766 & 0.791 & 0.766 & 0.810 & 0.737\\
+ & Female & 0.497 & 0.522 & 0.461 & 0.503 & 0.485\\
+ & Age & 45.332 & 45.621 & 46.251 & 46.457 & 44.417\\
+\midrule
+
+\multicolumn{7}{c}{fMRI Experiment} \\
+\cmidrule(l{3pt}r{3pt}){1-7}
+Modality &  & Control & Baseline & Ease & Endowment & Endorsement\\
+\midrule
+Charity & Obs. & 60 & 60 & 60 & 58 & 60\\
+ & Yes & 0.233 & 0.217 & 0.350 & 0.397 & 0.383\\
+ & Female & 0.533 & 0.533 & 0.533 & 0.517 & 0.533\\
+ & Age & 25.667 & 25.667 & 25.667 & 25.724 & 25.667\\
+\addlinespace
+Environment & Obs. & 57 & 60 & 58 & 60 & 60\\
+ & Yes & 0.737 & 0.750 & 0.707 & 0.783 & 0.733\\
+ & Female & 0.544 & 0.533 & 0.517 & 0.533 & 0.533\\
+ & Age & 25.789 & 25.667 & 25.724 & 25.667 & 25.667\\
+\addlinespace
+Health & Obs. & 59 & 60 & 60 & 60 & 58\\
+ & Yes & 0.356 & 0.333 & 0.350 & 0.500 & 0.534\\
+ & Female & 0.542 & 0.533 & 0.533 & 0.533 & 0.517\\
+ & Age & 25.695 & 25.667 & 25.667 & 25.667 & 25.724\\
+\addlinespace
+Organ Donation & Obs. & 58 & 60 & 60 & 60 & 60\\
+ & Yes & 0.603 & 0.667 & 0.667 & 0.767 & 0.667\\
+ & Female & 0.517 & 0.533 & 0.533 & 0.533 & 0.533\\
+ & Age & 25.724 & 25.667 & 25.667 & 25.667 & 25.667\\
+\addlinespace
+Saving & Obs. & 57 & 58 & 60 & 60 & 60\\
+ & Yes & 0.789 & 0.793 & 0.767 & 0.867 & 0.783\\
+ & Female & 0.509 & 0.517 & 0.533 & 0.533 & 0.533\\
+ & Age & 25.667 & 25.724 & 25.667 & 25.667 & 25.667\\
+\bottomrule
+\end{tabular}
+
+\end{center}
+\footnotesize
+The tables show descriptive statistics for participants who completed each modality–condition pair in the online survey (top panel) and the fMRI experiment (bottom panel).
+In the online experiment, each of the 1,500 participants was randomly assigned to complete 10 trials (5 modalities × 2 scenarios × 1 condition), ensuring that the number of responses per modality–condition pair was approximately balanced (i.e., about 600).
+In the fMRI experiment, there are 60 participants for each modality-condition pair because each of the 30 participants completed 50 trials (5 modalities × 2 scenarios × 5 conditions), resulting in repeated measurements from the same participants across modality–condition pairs. We excluded 7 trials without a response and 10 trials affected by fMRI machine trouble, out of a total of 1,500 trials.
+\end{table}
+
+\begin{table}[tbp]
+\scriptsize
+  \caption{Bonferroni-Holm Tests of Four Hypotheses}
+  \label{tab:df_adjusted_bonferonni_holm_linear_combined}
+  \begin{center}
+
+\begin{tabular}[t]{llrrrr}
+\toprule
+\multicolumn{6}{c}{Online Survey} \\
+\cmidrule(l{3pt}r{3pt}){1-6}
+  & Charity & Health & Organ Donation & Saving & Environment\\
+\midrule
+Baseline v.s. Control & 0.448 & 0.448 & 0.025 & 0.448 & 0.029\\
+Baseline v.s. Ease & 0.531 & 1.000 & 0.741 & 1.000 & 0.839\\
+Baseline v.s. Endowment & 0.007 & 0.066 & 0.051 & 0.204 & 0.599\\
+Baseline v.s. Endorsement & 0.151 & 0.876 & 0.876 & 0.986 & 0.747\\
+\midrule
+
+\multicolumn{6}{c}{fMRI Experiment} \\
+\cmidrule(l{3pt}r{3pt}){1-6}
+  & Charity & Health & Organ Donation & Saving & Environment\\
+\midrule
+Baseline v.s. Control & 1.000 & 1.000 & 0.958 & 1.000 & 0.436\\
+Baseline v.s. Ease & 0.209 & 1.000 & 1.000 & 1.000 & 0.699\\
+Baseline v.s. Endowment & 0.065 & 0.094 & 0.225 & 0.225 & 0.334\\
+Baseline v.s. Endorsement & 0.067 & 0.052 & 1.000 & 1.000 & 0.582\\
+\bottomrule
+\end{tabular}
+
+  \end{center}
+\footnotesize
+ The table shows the results of the BH tests for the four families of the null hypotheses for the online survey (top) and the fMRI experiment (bottom). The null hypothesis consists of the following: (1) Default nudge is effective, (2) Ease affects default nudge, (3) Endowment affects default nudge, and (4) Endorsement affects default nudge. 
+In the online survey, each of the 1,500 participants completed a total of 10 trials (5 modalities × 2 scenarios × 1 condition), resulting in 15,000 observations. In the fMRI experiment, each of the 30 participants completed 50 trials (5 modalities × 2 scenarios × 5 conditions), and 17 trials were omitted, leaving 1,483 observations. The $p$-values are adjusted using the BH method. 
+\end{table}
+
+
+\begin{table}[tbp]
+\caption{Regression Results for the fMRI Experiment} 
+\label{tab:df_results_combined}
+\begin{center}
+\scriptsize
+\begin{tabular}[t]{lrrr}
+\toprule
+\multicolumn{4}{c}{Online Survey} \\
+\cmidrule(l{3pt}r{3pt}){1-4}
+  & Estimate & p-value & \\
+\midrule
+Ease & 0.324 & 0.000 & \\
+Endowment & 0.052 & 0.227 & \\
+Endorsement & 0.050 & 0.243 & \\
+\bottomrule
+
+\multicolumn{4}{c}{fMRI Experiment} \\
+\cmidrule(l{3pt}r{3pt}){1-4}
+ & Estimate & p-value & F-stat\\
+\midrule
+Ease & -0.178 & 0.926 & 135.544\\
+Endowment & 1.071 & 0.002 & 67.438\\
+Endorsement & 0.149 & 0.251 & 78.577\\
+\bottomrule
+\end{tabular}
+\end{center}
+\footnotesize
+The table shows the additional effect of the treatment on the corresponding cognition measure (top) and the estimates of the LATE of the cognitions on the choice outcomes (bottom).
+For the top panel, we extract a subsample consisting of the Baseline condition and the corresponding cognition-enhanced condition.
+Using this subsample, we regress the cognition measure on an intercept and a dummy of the cognition-enhanced condition.
+The estimates for the cognition-enhanced dummies are reported.
+The number of observations for these subsample regressions is 596 (i.e., each of the 30 participants completed 20 trials (5 modalities × 2 scenarios × 2 conditions), and 6 trials were omitted.).
+For the bottom panel, we conduct 2SLS using treatments as instrumental variables.
+The 2SLS estimates for the three cognitions are reported.
+The $F$-statistic tests the null hypothesis that all first-stage coefficients are jointly equal to zero using heteroskedasticity-robust standard errors.
+The number of observations for this regression is 1483 (i.e., each of the 30 participants completed 50 trials (5 modalities × 2 scenarios × 5 conditions), and 17 trials were omitted.).
+The $p$-values of the one-sided tests are reported for both panels.
+\end{table}
+
+
+
+
+\end{document}
+
+
+

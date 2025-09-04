@@ -1,0 +1,44 @@
+# R
+.Rhistory
+.RData
+.Rproj.user
+*.Rproj
+
+# renv
+renv/library/
+renv/staging/
+renv/python/
+renv/local/
+
+# Data files (sensitive)
+input/*.xlsx
+input/*.csv
+input/*/*.xlsx
+input/*/*.csv
+cleaned/*.rds
+cleaned/*.csv
+
+# Outputs
+output/*.tex
+output/*.pdf
+output/*.png
+output/*.csv
+
+# LaTeX
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+docs/*.pdf
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
